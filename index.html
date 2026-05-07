@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raylib docs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+  <nav id="navbar">
+    <header>
+      <div class="raylib-logo">
+        raylib
+      </div>
+    </header>
+    <ul class="link-list">
+      <li><a href="#introduction" class="nav-link">Introduction</a></li>
+      <li><a href="#knowledge_requirements" class="nav-link">Knowledge requirements</a></li>
+      <li><a href="#supported_platforms" class="nav-link">Supported platforms</a></li>
+      <li><a href="#supported_languages" class="nav-link">Supported languages</a></li>
+      <li><a href="#basic_template" class="nav-link">Basic template</a></li>
+      <li><a href="#reference" class="nav-link">Reference</a></li>
+      <li><a href="#reading_user_input" class="nav-link">Reading user input</a></li>
+    </ul>
+  </nav>
+  <main id="main-doc">
+    <section id="introduction" class="main-section">
+      <header><h2 class="">Introduction</h2></header>
+      <p>
+      Raylib is a simple and easy-to-use library to enjoy videogames programming.
+      Raylib is a programming library to enjoy videogames programming; no fancy interface, no visual helpers, no gui tools or
+      editors.
+      </p>
+    </section>
+    <section id="knowledge_requirements" class="main-section">
+      <header><h2 class="">Knowledge requirements</h2></header>
+      <p>
+        Basic fundamentals of any of the programming languages supported by Raylib.
+      </p>
+    </section>
+    <section id="supported_platforms" class="main-section">
+      <header>
+        <h2 class="">Supported platforms</h2>
+      </header>
+      <p>
+        Raylib's list of supported operating systems extends beyond the main-stream ones. 
+      </p>
+      <ul class="gallery">
+        <li><img src="Assets/devicon/icons/windows8/windows8-original.svg" alt="Windows"></li>
+        <li><img src="Assets/devicon/icons/linux/linux-original.svg" alt="Linux"></li>
+        <li><img src="Assets/devicon/icons/apple/apple-original.svg" alt="MacOS"></li>
+        <li><img src="Assets/devicon/icons/raspberrypi/raspberrypi-original.svg" alt="Rasberry PI"></li>
+        <li><img src="Assets/devicon/icons/android/android-original.svg" alt="Android"></li>
+        <li><img src="Assets/devicon/icons/bsd/bsd.svg" alt="BSD"></li>
+        <li><img src="Assets/devicon/icons/html5/html5-original.svg" alt="Web"></li>
+      </ul>
+    </section>
+    <section id="supported_languages" class="main-section">
+      <header>
+        <h2>Supported languages</h2>
+      </header>
+      <p>
+        You can use raylib with multiple programming languages, there are +60 bindings! Here is a list with some of them:
+      </p>
+      <ul class="gallery">
+        <li><img src="Assets/devicon/icons/csharp/csharp-original.svg" alt="C#"></li>
+        <li><img src="Assets/devicon/icons/go/go-original.svg" alt="Go"></li>
+        <li><img src="Assets/devicon/icons/lua/lua-original.svg" alt="Lua"></li>
+        <li><img src="Assets/devicon/icons/python/python-original.svg" alt="Python"></li>
+        <li><img src="Assets/devicon/icons/rust/rust-original.svg" alt="Rust"></li>
+      </ul>
+      <p>and more!</p>
+    </section>
+    <section id="basic_template" class="main-section">
+      <header>
+        <h2>Basic template</h2>
+      </header>
+      <p>Here is a basic window template for C :</p>
+      <pre class="code-container">
+        <code>
+        /*******************************************************************************************
+        *
+        * raylib [core] example - basic window
+        *
+        * Example complexity rating: [★☆☆☆] 1/4
+        *
+        * Welcome to raylib!
+        *
+        * To test examples, just press F6 and execute 'raylib_compile_execute' script
+        * Note that compiled executable is placed in the same folder as .c file
+        *
+        * To test the examples on Web, press F6 and execute 'raylib_compile_execute_web' script
+        * Web version of the program is generated in the same folder as .c file
+        *
+        * You can find all basic examples on C:\raylib\raylib\examples folder or
+        * raylib official webpage: www.raylib.com
+        *
+        * Enjoy using raylib. :)
+        *
+        * Example originally created with raylib 1.0, last time updated with raylib 1.0
+        *
+        * Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+        * BSD-like license that allows static linking with closed source software
+        *
+        * Copyright (c) 2013-2025 Ramon Santamaria (@raysan5)
+        *
+        ********************************************************************************************/
+        
+        #include "raylib.h"
+        
+        //------------------------------------------------------------------------------------
+        // Program main entry point
+        //------------------------------------------------------------------------------------
+        int main(void)
+        {
+        // Initialization
+        //--------------------------------------------------------------------------------------
+        const int screenWidth = 800;
+        const int screenHeight = 450;
+        
+        InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
+        
+        SetTargetFPS(60); // Set our game to run at 60 frames-per-second
+        //--------------------------------------------------------------------------------------
+        
+        // Main game loop
+        while (!WindowShouldClose()) // Detect window close button or ESC key
+        {
+        // Update
+        //----------------------------------------------------------------------------------
+        // TODO: Update your variables here
+        //----------------------------------------------------------------------------------
+        
+        // Draw
+        //----------------------------------------------------------------------------------
+        BeginDrawing();
+        
+        ClearBackground(RAYWHITE);
+        
+        DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
+        
+        EndDrawing();
+        //----------------------------------------------------------------------------------
+        }
+        
+        // De-Initialization
+        //--------------------------------------------------------------------------------------
+        CloseWindow(); // Close window and OpenGL context
+        //--------------------------------------------------------------------------------------
+        
+        return 0;
+        }
+        </code>
+      </pre>
+    </section>
+    <section id="reading_user_input" class="main-section">
+      <header>
+        <h2>Reading user input</h2>
+      </header>
+      <p>Raylib allows you to read user input form mice, keyboard, touchscreen input, and more.</p>
+      <h3>Keyboard input :</h3>
+      <p>Raylib has functions that let you check for a specefic keyboard key :</p>
+      <code>IsKeyDown(int key);</code>
+      <p>This functions accepts an input of the int type where every keyboard key has a corrosponding int value, and returns true of said key is being held down.</p>
+      <p>There is also a variant that checks if said key has been pressed :</p>
+      <code>IsKeyPressed(int key);</code>
+      <p>Conveniently there is also a function that checks if a certain keyboard key has been twice(dobule-clicked) :</p>
+      <code>IsKeyPressedRepeat(int key);</code>
+      <p>There is also a function that returns the key that just got pressed :</p>
+      <code>GetKeyPressed(void);</code>
+    </section>
+    <section id="reference" class="main-section">
+      <header>
+        <h2>Reference</h2>
+      </header>
+      <p>
+        All of the information here was taken from <a href="https://www.raylib.com/" target="_blank">Raylib's</a> official website.
+      </p>
+      <p>All of the code here is written in C as it is the original programming language for Raylib.</p>
+    </section>
+  </main>
+  </div>
+</body>
+</html>
